@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>what's for dinner</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <nav class="navbar bg-white border-bottom py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+          <span class="logo"><i class="fa-solid fa-utensils"></i></span>
+          <div>
+            <h1 class="h5 fw-bold mb-0">What's For Dinner</h1>
+            <small class="text-muted d-block"
+              >Your daily meal inspiration</small
+            >
+          </div>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <i class="fa-solid fa-bookmark"></i>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <i class="fa-solid fa-gear"></i>
+          <img src="./images/avatar-1.jpg" alt="avatar" class="avatar" />
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div class="row justify-content-center" id="meals-section">
+        <div class="col-lg-11">
+          <div
+            class="card recipe-card border-0 shadow rounded-4 overflow-hidden"
+          >
+            <div class="row g-0">
+              <!-- Image side -->
+              <div class="col-md-5 position-relative">
+                <img
+                  id="mealImg"
+                  src="./images/burger.avif"
+                  class="meal-img"
+                  alt="Classic Beef Burger"
+                />
+
+                <span class="rating-pill">
+                  <i class="fa-solid fa-star text-warning"></i>
+                  <b id="mealRating">4.6</b>
+                  <small class="text-muted"
+                    >(<span id="mealReviews">421</span> reviews)</small
+                  >
+                </span>
+
+                <div class="info-box d-flex justify-content-around text-center">
+                  <div>
+                    <i class="fa-solid fa-clock fs-4 info-orange"></i>
+                    <small class="d-block text-muted">Prep Time</small>
+                    <b><span id="prep">15</span> min</b>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-fire-burner fs-4 text-danger"></i>
+                    <small class="d-block text-muted">Cook Time</small>
+                    <b><span id="cook">20</span> min</b>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-users fs-4 text-primary"></i>
+                    <small class="d-block text-muted">Servings</small>
+                    <b><span id="servings">4</span> people</b>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Details side -->
+              <div class="col-md-7 p-4 d-flex flex-column">
+                <div class="mb-2">
+                  <span
+                    id="level"
+                    class="badge rounded-pill bg-success-subtle text-success-emphasis px-3 py-2"
+                    >Easy</span
+                  >
+                  <span
+                    id="category"
+                    class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2"
+                    >American</span
+                  >
+                </div>
+
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h2 class="fw-bold" id="mealName">Classic Beef Burger</h2>
+                    <p class="text-muted" id="mealDesc">
+                      Juicy homemade burger with all the fixings
+                    </p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="action-btn">
+                      <i class="fa-solid fa-bookmark"></i>
+                    </button>
+                    <button class="action-btn">
+                      <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="warning"></div>
+
+                <!-- Tabs -->
+                <ul class="nav recipe-tabs nav-justified border-bottom mb-3">
+                  <li class="nav-item">
+                    <button
+                      class="nav-link active"
+                      data-bs-toggle="tab"
+                      data-bs-target="#ingredients"
+                    >
+                      <i class="fa-solid fa-list-check"></i> Ingredients
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      data-bs-toggle="tab"
+                      data-bs-target="#instructions"
+                    >
+                      <i class="fa-solid fa-book-open"></i> Instructions
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      data-bs-toggle="tab"
+                      data-bs-target="#nutrition"
+                    >
+                      <i class="fa-solid fa-chart-pie"></i> Nutrition
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      data-bs-toggle="tab"
+                      data-bs-target="#tips"
+                    >
+                      <i class="fa-solid fa-lightbulb"></i> Chef's Tips
+                    </button>
+                  </li>
+                </ul>
+
+                <!-- Tabs content -->
+                <div class="tab-content mb-4">
+                  <div class="tab-pane fade show active" id="ingredients">
+                    <ol class="num-list" id="ingList">
+                      <li>500g ground beef (80/20)</li>
+                      <li>4 burger buns</li>
+                      <li>4 slices cheddar cheese</li>
+                      <li>Lettuce leaves</li>
+                      <li>Tomato slices</li>
+                      <li>Red onion, sliced</li>
+                      <li>Pickles</li>
+                      <li>Burger sauce or condiments</li>
+                    </ol>
+                  </div>
+
+                  <div class="tab-pane fade" id="instructions">
+                    <ol class="num-list steps" id="stepList">
+                      <li>Divide the beef into 4 patties.</li>
+                      <li>Season with salt and pepper.</li>
+                      <li>Cook 4-5 minutes per side.</li>
+                      <li>Add cheese and cover to melt.</li>
+                      <li>Toast the buns and assemble.</li>
+                    </ol>
+                  </div>
+
+                  <div class="tab-pane fade" id="nutrition">
+                    <div class="row g-3 m-0">
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i class="fa-solid fa-fire text-danger me-2"></i
+                            >Calories</span
+                          >
+                          <b id="calories">650 kcal</b>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i
+                              class="fa-solid fa-dumbbell text-primary me-2"
+                            ></i
+                            >Protein</span
+                          >
+                          <b id="protein">38g</b>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i
+                              class="fa-solid fa-wheat-awn text-warning me-2"
+                            ></i
+                            >Carbohydrates</span
+                          >
+                          <b id="carbs">42g</b>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i class="fa-solid fa-droplet text-danger me-2"></i
+                            >Fat</span
+                          >
+                          <b id="fat">35g</b>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i
+                              class="fa-solid fa-seedling text-success me-2"
+                            ></i
+                            >Fiber</span
+                          >
+                          <b id="fiber">2g</b>
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="nut">
+                          <span
+                            ><i class="fa-solid fa-cube text-info me-2"></i
+                            >Sodium</span
+                          >
+                          <b id="sodium">920mg</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tab-pane fade" id="tips">
+                    <div class="tip">
+                      <i class="fa-solid fa-circle-check"></i> Don't press down
+                      on burgers while cooking
+                    </div>
+                    <div class="tip">
+                      <i class="fa-solid fa-circle-check"></i> Make an indent in
+                      the center
+                    </div>
+                    <div class="tip">
+                      <i class="fa-solid fa-circle-check"></i> Let patties rest
+                      before serving
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-auto border-top pt-3">
+                  <button class="try-btn" onclick="changeRecipe()">
+                    <i class="fa-solid fa-rotate"></i> Try Another Recipe
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
